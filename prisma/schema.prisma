@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User{
+  id String @id @default(uuid())
+  name String
+  username String @unique
+  password String
+}
+model Data_Hewan{
+  id String @id @default(uuid())
+  nama_majikan String
+  nama_hewan String 
+  umur_hewan Float
+  beratbadan_hewan Float
+  jenis_hewan String
+  waktu_penitipan Float
+  tanggal_penitipan DateTime @default(now())
+}
